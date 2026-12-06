@@ -1,10 +1,22 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of wsc_swplugin_recentlyviewed.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
 
 namespace WSC\WSC_SWPlugin_RecentlyViewed\Service;
 
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Storefront\Theme\ThemeEntity;
 use Shopware\Storefront\Theme\ThemeService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -26,16 +38,20 @@ class AssetCompilerService
         }
 
         try {
-            /** @var ThemeService $themeService */
             $themeService = $this->container->get('Shopware\Storefront\Theme\ThemeService');
+            if (!$themeService instanceof ThemeService) {
+                return;
+            }
 
             // Get theme repository
             if (!$this->container->has('theme.repository')) {
                 return;
             }
 
-            /** @var EntityRepository $themeRepository */
             $themeRepository = $this->container->get('theme.repository');
+            if (!$themeRepository instanceof EntityRepository) {
+                return;
+            }
 
             // Get all active themes
             $criteria = new Criteria();
@@ -45,6 +61,9 @@ class AssetCompilerService
 
             // Compile each theme that is assigned to a sales channel
             foreach ($themes as $theme) {
+                if (!$theme instanceof ThemeEntity) {
+                    continue;
+                }
                 $salesChannels = $theme->getSalesChannels();
                 if ($salesChannels === null || $salesChannels->count() === 0) {
                     continue;

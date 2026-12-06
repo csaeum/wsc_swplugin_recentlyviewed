@@ -2,8 +2,8 @@
     "name": "wsc/wsc-plugin-sw-recently-viewed",
     "description": "WSC | Zuletzt angesehene Produkte",
     "type": "shopware-platform-plugin",
-    "license": "GPL-3.0-or-later",
-    "version": "0.9.1",
+    "license": "AGPL-3.0-or-later",
+    "version": "2026.12.1",
     "authors": [
         {
             "name": "Christian Säum",
@@ -17,9 +17,9 @@
     },
     "extra": {
         "description": {
-            "de-DE": "Zeigt zuletzt angesehene Produkte in einem CMS-Element an",
-            "en-GB": "Displays recently viewed products in a CMS element",
-            "fr-FR": "Affiche les produits récemment consultés dans un élément CMS"
+            "de-DE": "Zeigt Besuchern die zuletzt angesehenen Produkte als Slider in einem CMS-Element der Erlebniswelten, gespeichert pro Besucher und mit einstellbarer Anzahl und Reihenfolge.",
+            "en-GB": "Shows visitors their recently viewed products as a slider in a shopping experiences CMS element, stored per visitor and with a configurable number of products and order.",
+            "fr-FR": "Affiche aux visiteurs les produits récemment consultés sous forme de slider dans un élément CMS des expériences d'achat, enregistrés par visiteur, avec nombre et ordre réglables."
         },
         "label": {
             "de-DE": "WSC | Zuletzt angesehene Produkte",
@@ -40,6 +40,7 @@
     },
     "require": {
         "php": ">=8.4",
-        "shopware/core": "~6.6.0|~6.7.0"
+        "shopware/core": "~6.6.0|~6.7.0",
+        "shopware/storefront": "~6.6.0|~6.7.0"
     }
 }

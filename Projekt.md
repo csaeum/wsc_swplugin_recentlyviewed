@@ -11,5 +11,5 @@ Dieses Plugin trackt automatisch die vom Kunden zuletzt angesehenen Produkte und
 **Name:** `WSC_SWPlugin_RecentlyViewed`  
 **Namespace:** `WSC\WSC_SWPlugin_RecentlyViewed`  
 **Vendor-Prefix:** WSC  
-**Lizenz:** GPL-3.0-or-later  
+**Lizenz:** AGPL-3.0-or-later  
 **Kompatibilität:** Shopware 6.6.x, 6.7.x

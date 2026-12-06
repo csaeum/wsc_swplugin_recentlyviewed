@@ -1,13 +1,25 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of wsc_swplugin_recentlyviewed.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
 
 namespace WSC\WSC_SWPlugin_RecentlyViewed\Service;
 
 use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Content\Product\SalesChannel\ProductAvailableFilter;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -18,6 +30,9 @@ class RecentlyViewedService
     private const SESSION_KEY = 'wsc-recently-viewed';
     private const MAX_PRODUCTS = 20;
 
+    /**
+     * @param EntityRepository<EntityCollection<Entity>> $productRepository
+     */
     public function __construct(
         private readonly RequestStack $requestStack,
         private readonly EntityRepository $productRepository
@@ -32,7 +47,7 @@ class RecentlyViewedService
         $productIds = $this->getProductIds($useCookie);
 
         // Remove product if already in list (will be added to front)
-        $productIds = array_filter($productIds, fn(string $id) => $id !== $productId);
+        $productIds = array_filter($productIds, fn (string $id) => $id !== $productId);
 
         // Add new product to the beginning
         array_unshift($productIds, $productId);
@@ -64,6 +79,9 @@ class RecentlyViewedService
 
     /**
      * Load product entities by IDs and filter inactive/unavailable products
+     */
+    /**
+     * @param array<int, string> $productIds
      */
     public function loadProducts(array $productIds, SalesChannelContext $context, int $limit = 8): ProductCollection
     {
@@ -152,13 +170,18 @@ class RecentlyViewedService
         $expirationDate = new \DateTime();
         $expirationDate->modify(sprintf('+%d days', $cookieLifetime));
 
-        $cookie = Cookie::create(self::COOKIE_NAME)
-            ->withValue(json_encode(array_values($productIds)))
-            ->withExpires($expirationDate)
-            ->withPath('/')
-            ->withSecure($request->isSecure())
-            ->withHttpOnly(false) // Needs to be accessible for potential frontend operations
-            ->withSameSite(Cookie::SAMESITE_LAX);
+        // HTTPS-only cookie (Shopware store rule); not HttpOnly because the frontend reads it
+        $cookie = new Cookie(
+            self::COOKIE_NAME,
+            json_encode(array_values($productIds)) ?: '[]',
+            $expirationDate,
+            '/',
+            null,
+            true,
+            false,
+            false,
+            Cookie::SAMESITE_LAX
+        );
 
         // Store cookie for response (will be handled by ResponseListener or similar)
         $request->attributes->set('wsc_recently_viewed_cookie', $cookie);
@@ -186,7 +209,7 @@ class RecentlyViewedService
     public function removeProductId(string $productId, bool $useCookie = true): void
     {
         $productIds = $this->getProductIds($useCookie);
-        $productIds = array_filter($productIds, fn(string $id) => $id !== $productId);
+        $productIds = array_filter($productIds, fn (string $id) => $id !== $productId);
 
         if ($useCookie) {
             $this->saveProductIdsToCookie($productIds, 30); // Default lifetime
