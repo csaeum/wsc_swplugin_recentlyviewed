@@ -1,0 +1,53 @@
+{
+    "wsc-recently-viewed": {
+        "cms": {
+            "element": {
+                "label": "Zuletzt angesehen",
+                "config": {
+                    "infoText": "Zeigt zuletzt angesehene Produkte des Kunden an",
+                    "title": {
+                        "label": "Überschrift",
+                        "placeholder": "Zuletzt angesehen"
+                    },
+                    "productLimit": {
+                        "label": "Anzahl der Produkte",
+                        "helpText": "Wie viele Produkte sollen maximal angezeigt werden?"
+                    },
+                    "displayMode": {
+                        "label": "Darstellung",
+                        "options": {
+                            "slider": "Slider",
+                            "grid": "Grid",
+                            "list": "Liste"
+                        }
+                    },
+                    "fallbackBehavior": {
+                        "label": "Fallback-Verhalten",
+                        "helpText": "Was soll passieren, wenn keine Produkte vorhanden sind?",
+                        "options": {
+                            "hide": "Element ausblenden",
+                            "showMessage": "Hinweistext anzeigen"
+                        }
+                    },
+                    "fallbackMessage": {
+                        "label": "Hinweistext",
+                        "placeholder": "Sie haben noch keine Produkte angesehen"
+                    },
+                    "cookieEnabled": {
+                        "label": "Cookie aktivieren",
+                        "helpText": "Wenn deaktiviert, wird die Session verwendet"
+                    },
+                    "cookieLifetime": {
+                        "label": "Cookie-Laufzeit",
+                        "options": {
+                            "30": "30 Tage",
+                            "90": "90 Tage",
+                            "180": "180 Tage",
+                            "365": "1 Jahr"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

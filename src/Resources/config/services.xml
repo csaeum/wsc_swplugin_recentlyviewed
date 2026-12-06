@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <!-- Services -->
+        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService">
+            <argument type="service" id="request_stack"/>
+            <argument type="service" id="product.repository"/>
+        </service>
+
+        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Service\AssetCompilerService" public="true">
+            <argument type="service" id="service_container"/>
+        </service>
+
+        <!-- Subscribers -->
+        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Subscriber\ProductPageSubscriber">
+            <argument type="service" id="WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Subscriber\CookieResponseSubscriber">
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <!-- CMS -->
+        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Core\Content\Cms\DataResolver\RecentlyViewedCmsElementResolver">
+            <argument type="service" id="WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+    </services>
+</container>

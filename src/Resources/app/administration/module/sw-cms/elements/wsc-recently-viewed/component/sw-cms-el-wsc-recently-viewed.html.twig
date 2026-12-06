@@ -1,0 +1,16 @@
+{% block sw_cms_element_wsc_recently_viewed %}
+    <div class="sw-cms-el-wsc-recently-viewed" :class="displayModeClass">
+        <div class="sw-cms-el-wsc-recently-viewed__title">
+            <h3>{{ element.config.title.value || $tc('wsc-recently-viewed.cms.element.config.title.placeholder') }}</h3>
+        </div>
+        <div class="sw-cms-el-wsc-recently-viewed__preview">
+            <p class="sw-cms-el-wsc-recently-viewed__preview-text">
+                {{ $tc('wsc-recently-viewed.cms.element.label') }}
+            </p>
+            <p class="sw-cms-el-wsc-recently-viewed__preview-info">
+                {{ $tc('wsc-recently-viewed.cms.element.config.productLimit.label') }}: {{ element.config.productLimit.value }}<br>
+                {{ $tc('wsc-recently-viewed.cms.element.config.displayMode.label') }}: {{ element.config.displayMode.value }}
+            </p>
+        </div>
+    </div>
+{% endblock %}

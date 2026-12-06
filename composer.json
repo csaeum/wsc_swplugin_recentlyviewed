@@ -1,0 +1,45 @@
+{
+    "name": "wsc/wsc-plugin-sw-recently-viewed",
+    "description": "WSC | Zuletzt angesehene Produkte",
+    "type": "shopware-platform-plugin",
+    "license": "GPL-3.0-or-later",
+    "version": "0.9.1",
+    "authors": [
+        {
+            "name": "Christian Säum",
+            "email": "Christian.Saeum@Web-SEO-Consulting.eu"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "WSC\\WSC_SWPlugin_RecentlyViewed\\": "src/"
+        }
+    },
+    "extra": {
+        "description": {
+            "de-DE": "Zeigt zuletzt angesehene Produkte in einem CMS-Element an",
+            "en-GB": "Displays recently viewed products in a CMS element",
+            "fr-FR": "Affiche les produits récemment consultés dans un élément CMS"
+        },
+        "label": {
+            "de-DE": "WSC | Zuletzt angesehene Produkte",
+            "en-GB": "WSC | Recently Viewed Products",
+            "fr-FR": "WSC | Produits récemment consultés"
+        },
+        "shopware-plugin-class": "WSC\\WSC_SWPlugin_RecentlyViewed\\WSC_SWPlugin_RecentlyViewed",
+        "supportLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu/support",
+            "en-GB": "https://www.Web-SEO-Consulting.eu/support",
+            "fr-FR": "https://www.Web-SEO-Consulting.eu/support"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu",
+            "en-GB": "https://www.Web-SEO-Consulting.eu",
+            "fr-FR": "https://www.Web-SEO-Consulting.eu"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "shopware/core": "~6.6.0|~6.7.0"
+    }
+}

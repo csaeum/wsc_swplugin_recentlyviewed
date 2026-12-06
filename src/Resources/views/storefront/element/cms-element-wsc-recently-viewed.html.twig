@@ -1,0 +1,49 @@
+{% block element_wsc_recently_viewed %}
+    {% set element = element.data %}
+
+    {# Check if we have products or should show fallback #}
+    {% if element.hasProducts %}
+        <div class="cms-element-wsc-recently-viewed">
+            {% block element_wsc_recently_viewed_inner %}
+
+                {# Title #}
+                {% if element.title %}
+                    {% block element_wsc_recently_viewed_title %}
+                        <div class="cms-element-wsc-recently-viewed-title">
+                            <h3>{{ element.title }}</h3>
+                        </div>
+                    {% endblock %}
+                {% endif %}
+
+                {# Products display based on mode #}
+                {% block element_wsc_recently_viewed_products %}
+                    <div class="cms-element-wsc-recently-viewed-products cms-element-wsc-recently-viewed-products--{{ element.displayMode }}">
+                        {% if element.displayMode == 'slider' %}
+                            {% sw_include '@Storefront/storefront/component/wsc-recently-viewed/slider.html.twig' %}
+                        {% elseif element.displayMode == 'grid' %}
+                            {% sw_include '@Storefront/storefront/component/wsc-recently-viewed/grid.html.twig' %}
+                        {% elseif element.displayMode == 'list' %}
+                            {% sw_include '@Storefront/storefront/component/wsc-recently-viewed/list.html.twig' %}
+                        {% endif %}
+                    </div>
+                {% endblock %}
+
+            {% endblock %}
+        </div>
+    {% elseif element.fallbackBehavior == 'showMessage' %}
+        {# Show fallback message if configured #}
+        {% block element_wsc_recently_viewed_fallback %}
+            <div class="cms-element-wsc-recently-viewed cms-element-wsc-recently-viewed--empty">
+                {% if element.title %}
+                    <div class="cms-element-wsc-recently-viewed-title">
+                        <h3>{{ element.title }}</h3>
+                    </div>
+                {% endif %}
+                <div class="cms-element-wsc-recently-viewed-fallback">
+                    <p>{{ element.fallbackMessage ?: 'wsc-recently-viewed.storefront.noProducts'|trans|sw_sanitize }}</p>
+                </div>
+            </div>
+        {% endblock %}
+    {% endif %}
+    {# If fallbackBehavior is 'hide' and no products, render nothing #}
+{% endblock %}

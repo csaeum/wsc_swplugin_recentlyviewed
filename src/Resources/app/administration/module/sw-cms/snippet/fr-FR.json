@@ -1,0 +1,53 @@
+{
+    "wsc-recently-viewed": {
+        "cms": {
+            "element": {
+                "label": "Récemment consultés",
+                "config": {
+                    "infoText": "Affiche les produits récemment consultés par le client",
+                    "title": {
+                        "label": "Titre",
+                        "placeholder": "Récemment consultés"
+                    },
+                    "productLimit": {
+                        "label": "Nombre de produits",
+                        "helpText": "Combien de produits doivent être affichés au maximum ?"
+                    },
+                    "displayMode": {
+                        "label": "Mode d'affichage",
+                        "options": {
+                            "slider": "Curseur",
+                            "grid": "Grille",
+                            "list": "Liste"
+                        }
+                    },
+                    "fallbackBehavior": {
+                        "label": "Comportement de repli",
+                        "helpText": "Que doit-il se passer si aucun produit n'est disponible ?",
+                        "options": {
+                            "hide": "Masquer l'élément",
+                            "showMessage": "Afficher un message"
+                        }
+                    },
+                    "fallbackMessage": {
+                        "label": "Message de repli",
+                        "placeholder": "Vous n'avez encore consulté aucun produit"
+                    },
+                    "cookieEnabled": {
+                        "label": "Activer le cookie",
+                        "helpText": "Si désactivé, la session sera utilisée"
+                    },
+                    "cookieLifetime": {
+                        "label": "Durée du cookie",
+                        "options": {
+                            "30": "30 jours",
+                            "90": "90 jours",
+                            "180": "180 jours",
+                            "365": "1 an"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

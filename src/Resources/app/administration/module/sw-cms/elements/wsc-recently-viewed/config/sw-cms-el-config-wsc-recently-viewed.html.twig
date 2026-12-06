@@ -1,0 +1,67 @@
+{% block sw_cms_element_wsc_recently_viewed_config %}
+    <div class="sw-cms-el-config-wsc-recently-viewed">
+
+        {% block sw_cms_element_wsc_recently_viewed_config_title %}
+            <sw-text-field
+                v-model="element.config.title.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.title.label')"
+                :placeholder="$tc('wsc-recently-viewed.cms.element.config.title.placeholder')">
+            </sw-text-field>
+        {% endblock %}
+
+        {% block sw_cms_element_wsc_recently_viewed_config_product_limit %}
+            <sw-number-field
+                v-model="element.config.productLimit.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.productLimit.label')"
+                :helpText="$tc('wsc-recently-viewed.cms.element.config.productLimit.helpText')"
+                :min="1"
+                :max="20"
+                numberType="int">
+            </sw-number-field>
+        {% endblock %}
+
+        {% block sw_cms_element_wsc_recently_viewed_config_display_mode %}
+            <sw-select-field
+                v-model="element.config.displayMode.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.displayMode.label')"
+                :options="displayModeOptions">
+            </sw-select-field>
+        {% endblock %}
+
+        {% block sw_cms_element_wsc_recently_viewed_config_fallback_behavior %}
+            <sw-select-field
+                v-model="element.config.fallbackBehavior.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.fallbackBehavior.label')"
+                :helpText="$tc('wsc-recently-viewed.cms.element.config.fallbackBehavior.helpText')"
+                :options="fallbackBehaviorOptions">
+            </sw-select-field>
+        {% endblock %}
+
+        {% block sw_cms_element_wsc_recently_viewed_config_fallback_message %}
+            <sw-text-field
+                v-if="showFallbackMessage"
+                v-model="element.config.fallbackMessage.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.fallbackMessage.label')"
+                :placeholder="$tc('wsc-recently-viewed.cms.element.config.fallbackMessage.placeholder')">
+            </sw-text-field>
+        {% endblock %}
+
+        {% block sw_cms_element_wsc_recently_viewed_config_cookie_enabled %}
+            <sw-switch-field
+                v-model="element.config.cookieEnabled.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.cookieEnabled.label')"
+                :helpText="$tc('wsc-recently-viewed.cms.element.config.cookieEnabled.helpText')">
+            </sw-switch-field>
+        {% endblock %}
+
+        {% block sw_cms_element_wsc_recently_viewed_config_cookie_lifetime %}
+            <sw-select-field
+                v-if="element.config.cookieEnabled.value"
+                v-model="element.config.cookieLifetime.value"
+                :label="$tc('wsc-recently-viewed.cms.element.config.cookieLifetime.label')"
+                :options="cookieLifetimeOptions">
+            </sw-select-field>
+        {% endblock %}
+
+    </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% block component_wsc_recently_viewed_slider %}
+    <div class="wsc-recently-viewed-slider"
+         data-product-slider="true"
+         data-product-slider-options='{"slider": {"autoplay": false, "speed": 300}}'>
+
+        <div class="product-slider-container">
+            <div class="product-slider" data-product-slider-container="true">
+                {% for product in element.products %}
+                    {% block component_wsc_recently_viewed_slider_item %}
+                        <div class="product-slider-item">
+                            {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' with {
+                                'product': product,
+                                'displayMode': 'standard'
+                            } %}
+                        </div>
+                    {% endblock %}
+                {% endfor %}
+            </div>
+
+            {# Navigation controls #}
+            {% block component_wsc_recently_viewed_slider_controls %}
+                <div class="product-slider-controls">
+                    <button class="product-slider-control-prev">
+                        {% sw_icon 'arrow-head-left' %}
+                    </button>
+                    <button class="product-slider-control-next">
+                        {% sw_icon 'arrow-head-right' %}
+                    </button>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

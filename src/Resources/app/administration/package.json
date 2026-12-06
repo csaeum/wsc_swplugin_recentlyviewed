@@ -1,0 +1,6 @@
+{
+  "name": "wsc-plugin-sw-recently-viewed-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Admin-Frontend-Modul für das WSC Plugin SW Recently Viewed."
+}
