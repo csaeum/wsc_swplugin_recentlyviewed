@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "js/w-s-c--s-w-plugin--recently-viewed.js",
+    "name": "w-s-c--s-w-plugin--recently-viewed",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "css/w-s-c--s-w-plugin--recently-viewed.css"
+    ]
+  }
+}

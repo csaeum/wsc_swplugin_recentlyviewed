@@ -7,9 +7,6 @@
  * that is bundled with this source code in the file LICENSE.
  */
 
-// Import styles
-import './scss/base.scss';
-
 // Import JavaScript plugins
 import WscRecentlyViewedSlider from './wsc-recently-viewed-slider/wsc-recently-viewed-slider.plugin';
 
