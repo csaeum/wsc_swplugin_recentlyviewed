@@ -34,19 +34,6 @@
                     "fallbackMessage": {
                         "label": "Hinweistext",
                         "placeholder": "Sie haben noch keine Produkte angesehen"
-                    },
-                    "cookieEnabled": {
-                        "label": "Cookie aktivieren",
-                        "helpText": "Wenn deaktiviert, wird die Session verwendet"
-                    },
-                    "cookieLifetime": {
-                        "label": "Cookie-Laufzeit",
-                        "options": {
-                            "30": "30 Tage",
-                            "90": "90 Tage",
-                            "180": "180 Tage",
-                            "365": "1 Jahr"
-                        }
                     }
                 }
             }

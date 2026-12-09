@@ -15,6 +15,11 @@
             "WSC\\WSC_SWPlugin_RecentlyViewed\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "WSC\\WSC_SWPlugin_RecentlyViewed\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "description": {
             "de-DE": "Zeigt Besuchern die zuletzt angesehenen Produkte als Slider in einem CMS-Element der Erlebniswelten, gespeichert pro Besucher und mit einstellbarer Anzahl und Reihenfolge.",

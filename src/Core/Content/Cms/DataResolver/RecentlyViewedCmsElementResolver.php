@@ -18,18 +18,11 @@ use Shopware\Core\Content\Cms\DataResolver\CriteriaCollection;
 use Shopware\Core\Content\Cms\DataResolver\Element\AbstractCmsElementResolver;
 use Shopware\Core\Content\Cms\DataResolver\Element\ElementDataCollection;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
-use Shopware\Core\Content\Product\ProductCollection;
 use Symfony\Component\HttpFoundation\Request;
 use WSC\WSC_SWPlugin_RecentlyViewed\Core\Content\Cms\DataResolver\Struct\RecentlyViewedStruct;
-use WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService;
 
 class RecentlyViewedCmsElementResolver extends AbstractCmsElementResolver
 {
-    public function __construct(
-        private readonly RecentlyViewedService $recentlyViewedService
-    ) {
-    }
-
     public function getType(): string
     {
         return 'wsc-recently-viewed';
@@ -46,41 +39,20 @@ class RecentlyViewedCmsElementResolver extends AbstractCmsElementResolver
         $config = $slot->getFieldConfig();
         $struct = new RecentlyViewedStruct();
 
-        // Get configuration values
+        // Only the element settings are read here. The visitor's list is loaded in the browser,
+        // so this cached page stays identical for every visitor.
         $productLimit = $config->get('productLimit')?->getValue() ?? 8;
-        $cookieEnabled = $config->get('cookieEnabled')?->getValue() ?? true;
-        $cookieLifetime = $config->get('cookieLifetime')?->getValue() ?? 30;
         $displayMode = $config->get('displayMode')?->getValue() ?? 'slider';
         $fallbackBehavior = $config->get('fallbackBehavior')?->getValue() ?? 'hide';
         $fallbackMessage = $config->get('fallbackMessage')?->getValue() ?? '';
         $title = $config->get('title')?->getValue() ?? '';
 
-        // Get current product ID to exclude it from the list
-        $currentProductId = $this->getCurrentProductId($resolverContext->getRequest());
-        // Get product IDs from storage
-        $productIds = $this->recentlyViewedService->getProductIds((bool) $cookieEnabled);
-        // Remove current product from list
-        if ($currentProductId) {
-            $productIds = array_filter($productIds, fn (string $id) => $id !== $currentProductId);
-        }
-
-        // Load products
-        $products = new ProductCollection();
-        if (!empty($productIds)) {
-            $products = $this->recentlyViewedService->loadProducts(
-                $productIds,
-                $resolverContext->getSalesChannelContext(),
-                (int) $productLimit
-            );
-        }
-        // Set data on struct
-        $struct->setProducts($products);
+        $struct->setProductLimit(is_numeric($productLimit) ? (int) $productLimit : 8);
         $struct->setTitle(is_scalar($title) ? (string) $title : '');
-        $struct->setDisplayMode(is_scalar($displayMode) ? (string) $displayMode : '');
-        $struct->setFallbackBehavior(is_scalar($fallbackBehavior) ? (string) $fallbackBehavior : '');
+        $struct->setDisplayMode(is_scalar($displayMode) ? (string) $displayMode : 'slider');
+        $struct->setFallbackBehavior(is_scalar($fallbackBehavior) ? (string) $fallbackBehavior : 'hide');
         $struct->setFallbackMessage(is_scalar($fallbackMessage) ? (string) $fallbackMessage : '');
-        $struct->setCookieEnabled((bool) $cookieEnabled);
-        $struct->setCookieLifetime((int) $cookieLifetime);
+        $struct->setExcludeProductId($this->getCurrentProductId($resolverContext->getRequest()) ?? '');
 
         $slot->setData($struct);
     }
@@ -96,13 +68,13 @@ class RecentlyViewedCmsElementResolver extends AbstractCmsElementResolver
 
         // Try to get product ID from route parameters
         $productId = $request->attributes->get('productId');
-        if ($productId) {
+        if (is_string($productId) && $productId !== '') {
             return $productId;
         }
 
         // Try to get from navigationId (Shopware uses this for product pages)
         $navigationId = $request->attributes->get('navigationId');
-        if ($navigationId) {
+        if (is_string($navigationId) && $navigationId !== '') {
             return $navigationId;
         }
 

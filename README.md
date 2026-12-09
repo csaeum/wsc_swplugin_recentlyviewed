@@ -5,7 +5,7 @@ Shopware 6 Plugin zur Anzeige zuletzt angesehener Produkte.
 ## Features
 
 - Automatisches Tracking von Produktansichten
-- Konfigurierbare Speicherung via Cookie oder Session
+- Die Liste liegt im Browser des Besuchers (Cookie), gecachte Seiten bleiben für alle gleich (HTTP-Cache und Reverse-Proxy sicher)
 - CMS-Element für flexible Integration in Erlebniswelten
 - Verschiedene Darstellungsmodi (Slider, Grid, Liste)
 - Vollständig konfigurierbar pro CMS-Element
@@ -78,23 +78,23 @@ Das Plugin stellt ein CMS-Element "Zuletzt angesehen" zur Verfügung, das in all
 - **Anzahl der Produkte**: Maximale Anzahl anzuzeigender Produkte (Standard: 8)
 - **Darstellung**: Slider, Grid oder Liste
 - **Fallback-Verhalten**: Element ausblenden oder Hinweistext anzeigen
-- **Cookie aktivieren**: Cookie-basierte Speicherung (sonst Session)
-- **Cookie-Laufzeit**: 30, 90, 180 oder 365 Tage
+
+Die Cookie-Laufzeit (Standard 30 Tage) stellst du in den Plugin-Einstellungen ein, sie gilt für alle Elemente.
 
 ## Technische Details
 
 ### Plugin-Architektur
 
-- **RecentlyViewedService**: Verwaltet Cookie/Session-Speicherung und Produkt-Laden
-- **ProductPageSubscriber**: Trackt Produktaufrufe automatisch
-- **CookieResponseSubscriber**: Fügt Cookies zur HTTP-Response hinzu
-- **RecentlyViewedCmsElementResolver**: Lädt Produktdaten für das CMS-Element
+- **RecentlyViewedService**: Lädt die Produkte zu den vom Browser gemeldeten IDs (aktiv, verfügbar, in der Reihenfolge der IDs)
+- **RecentlyViewedController**: Route `/wsc/recently-viewed/list`, liefert die Liste als HTML-Ausschnitt, bewusst nicht im HTTP-Cache
+- **RecentlyViewedCmsElementResolver**: Liest nur die Elementeinstellungen, die Seite enthält einen Platzhalter
+- **Storefront-JavaScript**: `tracker` merkt das Produkt der Produktseite, `loader` lädt die Liste nach, `slider` bedient den Slider
 - **AssetCompilerService**: Kompiliert Theme-Assets automatisch bei Plugin-Updates
 
 ### Datenspeicherung
 
-- **Cookie-Modus**: Produkt-IDs werden im Cookie `wsc-recently-viewed` gespeichert
-- **Session-Modus**: Produkt-IDs werden in der Session unter `wsc-recently-viewed` gespeichert
+- Die Produkt-IDs stehen im Cookie `wsc-recently-viewed` des Besuchers. Der Server speichert nichts und liest den Cookie nicht, die Liste wird per Abfrage mit den IDs geladen.
+- Das Cookie wird per JavaScript gesetzt, deshalb sind Produkt- und Erlebniswelt-Seiten gefahrlos cachebar.
 - **FIFO-Prinzip**: Maximal 20 Produkte werden gespeichert, älteste werden automatisch entfernt
 - **Filterung**: Inaktive und nicht verfügbare Produkte werden beim Laden ausgefiltert
 
@@ -106,7 +106,7 @@ Ja! Das Plugin kompiliert die Assets automatisch bei Installation und Aktivierun
 
 ### Werden auch nicht eingeloggte Kunden getrackt?
 
-Ja, das Plugin funktioniert sowohl für eingeloggte als auch für nicht eingeloggte Kunden. Die Speicherung erfolgt Cookie-basiert oder in der Session.
+Ja, das Plugin funktioniert sowohl für eingeloggte als auch für nicht eingeloggte Kunden. Die Speicherung erfolgt im Cookie des Browsers.
 
 ### Wie viele Produkte werden maximal gespeichert?
 
@@ -124,9 +124,13 @@ Nein, inaktive und nicht verfügbare Produkte werden automatisch herausgefiltert
 
 Nein, das aktuell angezeigte Produkt wird automatisch aus der Liste der "Zuletzt angesehen" ausgeschlossen.
 
-### Kann ich Cookie-Laufzeit pro Element einstellen?
+### Kann ich die Cookie-Laufzeit einstellen?
 
-Ja, die Cookie-Laufzeit (30, 90, 180 oder 365 Tage) kann pro CMS-Element individuell eingestellt werden.
+Ja, in den Plugin-Einstellungen (Tage, Standard 30). Sie gilt für alle Elemente, weil das Produkt auf jeder Produktseite gemerkt wird.
+
+### Muss das Cookie in den Cookie-Hinweis?
+
+Das Cookie `wsc-recently-viewed` enthält nur Produkt-IDs und wird nicht an Dritte gesendet. Ob es in deinem Shop eine Einwilligung braucht, entscheidest du nach deiner Cookie-Richtlinie. Es ist (noch) nicht im Shopware-Cookie-Hinweis eingetragen.
 
 ## Support
 

@@ -6,7 +6,6 @@
     <services>
         <!-- Services -->
         <service id="WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService">
-            <argument type="service" id="request_stack"/>
             <argument type="service" id="product.repository"/>
         </service>
 
@@ -14,19 +13,16 @@
             <argument type="service" id="service_container"/>
         </service>
 
-        <!-- Subscribers -->
-        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Subscriber\ProductPageSubscriber">
+        <!-- Storefront -->
+        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Storefront\Controller\RecentlyViewedController" public="true">
             <argument type="service" id="WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService"/>
-            <tag name="kernel.event_subscriber"/>
-        </service>
-
-        <service id="WSC\WSC_SWPlugin_RecentlyViewed\Subscriber\CookieResponseSubscriber">
-            <tag name="kernel.event_subscriber"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
         </service>
 
         <!-- CMS -->
         <service id="WSC\WSC_SWPlugin_RecentlyViewed\Core\Content\Cms\DataResolver\RecentlyViewedCmsElementResolver">
-            <argument type="service" id="WSC\WSC_SWPlugin_RecentlyViewed\Service\RecentlyViewedService"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
 

@@ -43,14 +43,6 @@ Shopware.Service('cmsService').registerCmsElement({
         fallbackMessage: {
             source: 'static',
             value: ''
-        },
-        cookieEnabled: {
-            source: 'static',
-            value: true
-        },
-        cookieLifetime: {
-            source: 'static',
-            value: 30
         }
     },
     collect: function collect(elem) {

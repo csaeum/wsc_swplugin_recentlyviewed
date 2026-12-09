@@ -9,7 +9,11 @@
 
 // Import JavaScript plugins
 import WscRecentlyViewedSlider from './wsc-recently-viewed-slider/wsc-recently-viewed-slider.plugin';
+import WscRecentlyViewedTracker from './wsc-recently-viewed-tracker/wsc-recently-viewed-tracker.plugin';
+import WscRecentlyViewedLoader from './wsc-recently-viewed-loader/wsc-recently-viewed-loader.plugin';
 
-// Register plugins
+// Register plugins (own selectors, so the Shopware core slider is not triggered)
 const PluginManager = window.PluginManager;
-PluginManager.register('WscRecentlyViewedSlider', WscRecentlyViewedSlider, '[data-product-slider]');
+PluginManager.register('WscRecentlyViewedSlider', WscRecentlyViewedSlider, '[data-wsc-recently-viewed-slider]');
+PluginManager.register('WscRecentlyViewedTracker', WscRecentlyViewedTracker, '[data-wsc-recently-viewed-tracker]');
+PluginManager.register('WscRecentlyViewedLoader', WscRecentlyViewedLoader, '[data-wsc-recently-viewed-loader]');
