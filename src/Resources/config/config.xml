@@ -4,6 +4,14 @@
     <card>
         <title>WSC | Zuletzt angesehene Produkte</title>
         <title lang="de-DE">WSC | Zuletzt angesehene Produkte</title>
+        <input-field type="int">
+            <name>cookieLifetime</name>
+            <label>Cookie lifetime in days</label>
+            <label lang="de-DE">Cookie-Laufzeit in Tagen</label>
+            <defaultValue>30</defaultValue>
+            <helpText>How long the browser remembers the viewed products (cookie wsc-recently-viewed).</helpText>
+            <helpText lang="de-DE">Wie lange der Browser die angesehenen Produkte merkt (Cookie wsc-recently-viewed).</helpText>
+        </input-field>
         <input-field type="bool">
             <name>debugMode</name>
             <label>Debug mode</label>

@@ -11,7 +11,7 @@ const Plugin = window.PluginBaseClass;
 
 export default class WscRecentlyViewedSlider extends Plugin {
     static options = {
-        containerSelector: '[data-product-slider-container]',
+        containerSelector: '[data-wsc-recently-viewed-slider-container]',
         prevButtonSelector: '.product-slider-control-prev',
         nextButtonSelector: '.product-slider-control-next',
         scrollAmount: 300

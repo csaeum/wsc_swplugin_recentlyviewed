@@ -1,6 +1,6 @@
 {% block component_wsc_recently_viewed_list %}
     <div class="wsc-recently-viewed-list">
-        {% for product in element.products %}
+        {% for product in products %}
             {% block component_wsc_recently_viewed_list_item %}
                 <div class="wsc-recently-viewed-list-item">
                     {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' with {

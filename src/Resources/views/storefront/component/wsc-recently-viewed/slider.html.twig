@@ -1,11 +1,10 @@
 {% block component_wsc_recently_viewed_slider %}
     <div class="wsc-recently-viewed-slider"
-         data-product-slider="true"
-         data-product-slider-options='{"slider": {"autoplay": false, "speed": 300}}'>
+         data-wsc-recently-viewed-slider="true">
 
         <div class="product-slider-container">
-            <div class="product-slider" data-product-slider-container="true">
-                {% for product in element.products %}
+            <div class="product-slider" data-wsc-recently-viewed-slider-container="true">
+                {% for product in products %}
                     {% block component_wsc_recently_viewed_slider_item %}
                         <div class="product-slider-item">
                             {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' with {

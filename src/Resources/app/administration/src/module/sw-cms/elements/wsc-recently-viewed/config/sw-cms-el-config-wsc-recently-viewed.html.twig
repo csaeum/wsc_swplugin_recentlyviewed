@@ -46,22 +46,5 @@
             </sw-text-field>
         {% endblock %}
 
-        {% block sw_cms_element_wsc_recently_viewed_config_cookie_enabled %}
-            <sw-switch-field
-                v-model="element.config.cookieEnabled.value"
-                :label="$tc('wsc-recently-viewed.cms.element.config.cookieEnabled.label')"
-                :helpText="$tc('wsc-recently-viewed.cms.element.config.cookieEnabled.helpText')">
-            </sw-switch-field>
-        {% endblock %}
-
-        {% block sw_cms_element_wsc_recently_viewed_config_cookie_lifetime %}
-            <sw-select-field
-                v-if="element.config.cookieEnabled.value"
-                v-model="element.config.cookieLifetime.value"
-                :label="$tc('wsc-recently-viewed.cms.element.config.cookieLifetime.label')"
-                :options="cookieLifetimeOptions">
-            </sw-select-field>
-        {% endblock %}
-
     </div>
 {% endblock %}

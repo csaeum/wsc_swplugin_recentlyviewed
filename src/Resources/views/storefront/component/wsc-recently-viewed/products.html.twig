@@ -1,0 +1,11 @@
+{% block component_wsc_recently_viewed_products %}
+    {% if products|length > 0 %}
+        {% if displayMode == 'grid' %}
+            {% sw_include '@Storefront/storefront/component/wsc-recently-viewed/grid.html.twig' %}
+        {% elseif displayMode == 'list' %}
+            {% sw_include '@Storefront/storefront/component/wsc-recently-viewed/list.html.twig' %}
+        {% else %}
+            {% sw_include '@Storefront/storefront/component/wsc-recently-viewed/slider.html.twig' %}
+        {% endif %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/page/content/product-detail.html.twig' %}
+
+{% block base_main_inner %}
+    {{ parent() }}
+
+    {# Remembers the viewed product in the visitor's browser. Same output for everyone, so the page stays cacheable. #}
+    {% block wsc_recently_viewed_tracker %}
+        {% set trackerOptions = {
+            productId: page.product.id,
+            cookieLifetime: config('WSC_SWPlugin_RecentlyViewed.config.cookieLifetime') ?: 30,
+        } %}
+        <div hidden
+             data-wsc-recently-viewed-tracker="true"
+             data-wsc-recently-viewed-tracker-options="{{ trackerOptions|json_encode }}"></div>
+    {% endblock %}
+{% endblock %}

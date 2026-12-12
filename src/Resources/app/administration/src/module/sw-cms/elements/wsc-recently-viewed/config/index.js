@@ -49,27 +49,6 @@ Component.register('sw-cms-el-config-wsc-recently-viewed', {
             ];
         },
 
-        cookieLifetimeOptions() {
-            return [
-                {
-                    value: 30,
-                    label: this.$tc('wsc-recently-viewed.cms.element.config.cookieLifetime.options.30')
-                },
-                {
-                    value: 90,
-                    label: this.$tc('wsc-recently-viewed.cms.element.config.cookieLifetime.options.90')
-                },
-                {
-                    value: 180,
-                    label: this.$tc('wsc-recently-viewed.cms.element.config.cookieLifetime.options.180')
-                },
-                {
-                    value: 365,
-                    label: this.$tc('wsc-recently-viewed.cms.element.config.cookieLifetime.options.365')
-                }
-            ];
-        },
-
         showFallbackMessage() {
             return this.element.config.fallbackBehavior.value === 'showMessage';
         }

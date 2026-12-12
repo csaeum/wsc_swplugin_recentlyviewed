@@ -13,33 +13,16 @@ declare(strict_types=1);
 
 namespace WSC\WSC_SWPlugin_RecentlyViewed\Core\Content\Cms\DataResolver\Struct;
 
-use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Framework\Struct\Struct;
 
 class RecentlyViewedStruct extends Struct
 {
-    protected ProductCollection $products;
     protected string $title = '';
     protected string $displayMode = 'slider';
     protected string $fallbackBehavior = 'hide';
     protected string $fallbackMessage = '';
-    protected bool $cookieEnabled = true;
-    protected int $cookieLifetime = 30;
-
-    public function __construct()
-    {
-        $this->products = new ProductCollection();
-    }
-
-    public function getProducts(): ProductCollection
-    {
-        return $this->products;
-    }
-
-    public function setProducts(ProductCollection $products): void
-    {
-        $this->products = $products;
-    }
+    protected int $productLimit = 8;
+    protected string $excludeProductId = '';
 
     public function getTitle(): string
     {
@@ -81,28 +64,23 @@ class RecentlyViewedStruct extends Struct
         $this->fallbackMessage = $fallbackMessage;
     }
 
-    public function getCookieEnabled(): bool
+    public function getProductLimit(): int
     {
-        return $this->cookieEnabled;
+        return $this->productLimit;
     }
 
-    public function setCookieEnabled(bool $cookieEnabled): void
+    public function setProductLimit(int $productLimit): void
     {
-        $this->cookieEnabled = $cookieEnabled;
+        $this->productLimit = $productLimit;
     }
 
-    public function getCookieLifetime(): int
+    public function getExcludeProductId(): string
     {
-        return $this->cookieLifetime;
+        return $this->excludeProductId;
     }
 
-    public function setCookieLifetime(int $cookieLifetime): void
+    public function setExcludeProductId(string $excludeProductId): void
     {
-        $this->cookieLifetime = $cookieLifetime;
-    }
-
-    public function hasProducts(): bool
-    {
-        return $this->products->count() > 0;
+        $this->excludeProductId = $excludeProductId;
     }
 }
