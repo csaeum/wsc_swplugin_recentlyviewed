@@ -3,7 +3,7 @@
     "description": "WSC | Zuletzt angesehene Produkte",
     "type": "shopware-platform-plugin",
     "license": "AGPL-3.0-or-later",
-    "version": "2026.12.2",
+    "version": "2026.12.3",
     "authors": [
         {
             "name": "Christian Säum",
